@@ -71,8 +71,6 @@ copy config.example.json config.json   (y rellénalo)
 npm start
 ```
 
-En Windows también vale `iniciar.bat`, que lo vuelve a abrir solo si se cierra.
-
 ## Seguridad
 
 - Sin la clave correcta (o con más de 2 minutos de diferencia de hora), la API no hace nada y apunta la IP. Tras 20 fallos, esa IP queda bloqueada 10 minutos.
