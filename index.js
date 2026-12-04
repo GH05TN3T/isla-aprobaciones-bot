@@ -44,7 +44,9 @@ const CFG = {
     secreto: env.API_SECRETO || archivo.apiSecreto || '',
     mencionar: String(env.MENCIONAR_DUENOS ?? archivo.mencionarDuenos ?? 'true') !== 'false',
     cada: Math.max(3, Number(env.REVISAR_SEGUNDOS || archivo.revisarCadaSegundos) || 5) * 1000,
-    zona: env.ZONA_HORARIA || archivo.zonaHoraria || 'America/Santo_Domingo',
+    zona: String(env.ZONA_HORARIA || archivo.zonaHoraria || 'America/Santo_Domingo').trim(),
+    offset: Number.isFinite(Number(env.UTC_OFFSET ?? archivo.utcOffset)) && (env.UTC_OFFSET ?? archivo.utcOffset) !== ''
+        ? Number(env.UTC_OFFSET ?? archivo.utcOffset) : -4,
 };
 
 const faltan = [];
@@ -98,12 +100,27 @@ function miles(n) {
     return String(Math.floor(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 }
 
+// Algunos hostings traen Node sin zonas horarias y dan "Invalid time zone".
+// Si la zona no existe, se usa un desfase fijo (UTC_OFFSET, por defecto -4 = Santo Domingo / Puerto Rico).
+let formatoFecha = null;
+try {
+    formatoFecha = new Intl.DateTimeFormat('es-ES', { timeZone: CFG.zona, dateStyle: 'short', timeStyle: 'short' });
+    formatoFecha.format(new Date());
+} catch (_) {
+    formatoFecha = null;
+    console.warn(`[aprobaciones] La zona horaria "${CFG.zona}" no existe en este hosting: uso UTC${CFG.offset >= 0 ? '+' : ''}${CFG.offset}`);
+}
+
+const dos = (n) => String(n).padStart(2, '0');
+
 // oxmysql devuelve las fechas como milisegundos; por si acaso tambien acepta texto
 function fecha(v) {
     if (v == null || v === '') return '';
     const d = typeof v === 'number' ? new Date(v) : new Date(String(v).replace(' ', 'T'));
     if (Number.isNaN(d.getTime())) return String(v);
-    return d.toLocaleString('es-ES', { timeZone: CFG.zona, dateStyle: 'short', timeStyle: 'short' });
+    if (formatoFecha) return formatoFecha.format(d);
+    const l = new Date(d.getTime() + CFG.offset * 3600 * 1000);
+    return `${dos(l.getUTCDate())}/${dos(l.getUTCMonth() + 1)}/${String(l.getUTCFullYear()).slice(2)} ${dos(l.getUTCHours())}:${dos(l.getUTCMinutes())}`;
 }
 
 function que(f) {

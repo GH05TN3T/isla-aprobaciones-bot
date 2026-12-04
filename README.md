@@ -40,6 +40,7 @@ El bot **no se conecta a la base de datos**. Habla con la API del recurso `isla_
 | `MENCIONAR_DUENOS` | `true` para que cada solicitud mencione a los dueños (opcional) |
 | `REVISAR_SEGUNDOS` | Cada cuánto revisa si hay solicitudes nuevas (opcional, 5) |
 | `ZONA_HORARIA` | Para las fechas (opcional, `America/Santo_Domingo`) |
+| `UTC_OFFSET` | Horas respecto a UTC si el hosting no reconoce la zona (opcional, `-4`) |
 
 También se pueden poner en un `config.json` (ver `config.example.json`). **`config.json` y `.env` están en `.gitignore`: nunca los subas a GitHub.**
 
