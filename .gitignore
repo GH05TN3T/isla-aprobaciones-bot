@@ -1,0 +1,7 @@
+# Dependencias (el hosting las instala con npm install)
+node_modules/
+
+# SECRETOS: nunca subir a GitHub
+config.json
+.env
+*.log

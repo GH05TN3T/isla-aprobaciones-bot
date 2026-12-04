@@ -1,0 +1,10 @@
+{
+  "token": "PON_AQUI_EL_TOKEN_DEL_BOT",
+  "canal": "ID_DEL_CANAL",
+  "duenos": ["ID_DUENO_1", "ID_DUENO_2"],
+  "apiUrl": "http://IP_DEL_VPS:PUERTO/isla_aprobaciones",
+  "apiSecreto": "LA_MISMA_CLAVE_QUE_isla_aprobaciones_secreto",
+  "mencionarDuenos": true,
+  "revisarCadaSegundos": 5,
+  "zonaHoraria": "America/Santo_Domingo"
+}
